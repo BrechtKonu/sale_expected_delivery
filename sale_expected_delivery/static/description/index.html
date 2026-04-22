@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Sale Expected Delivery</title>
+</head>
+<body>
+<section style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:960px;margin:0 auto;padding:32px 24px;color:#2b3a4a;">
+
+    <header style="text-align:center;margin-bottom:40px;">
+        <h1 style="font-size:2.4em;margin:0 0 8px;color:#1f2d3d;">Sale Expected Delivery</h1>
+        <p style="font-size:1.15em;color:#5a6a7a;margin:0;">Realistic min / max delivery date range with a per-line delay breakdown.</p>
+    </header>
+
+    <section style="background:#f5f8fc;border-radius:8px;padding:24px 28px;margin-bottom:32px;">
+        <h2 style="margin-top:0;color:#1f2d3d;">Quote delivery dates with confidence</h2>
+        <p>Odoo's standard <em>Expected Date</em> on a sale order is optimistic — it assumes stock is on hand. For anything you need to buy or manufacture, that date underestimates reality.</p>
+        <p><strong>Sale Expected Delivery</strong> adds the pessimistic counterpart: the latest feasible date, computed from your procurement rules (vendor lead, days-to-purchase, manufacturing lead, rule delays). You see both dates and the buffer between them, directly on the sale order.</p>
+    </section>
+
+    <section style="margin-bottom:32px;">
+        <h2 style="color:#1f2d3d;">What you get</h2>
+        <ul style="line-height:1.7;">
+            <li><strong>Expected (min) / Expected (max)</strong> shown next to the delivery date on every sale order</li>
+            <li><strong>Buffer (days)</strong> — the spread between optimistic and pessimistic</li>
+            <li><strong>Per-line vendor override</strong> — simulate sourcing from a different supplier without editing the product</li>
+            <li><strong>Detail popup</strong> with a colored delay-composition bar per line (customer lead / vendor / manufacturing / rules &amp; prep)</li>
+            <li>Honors your existing routes, warehouses, MTO / buy / manufacture rules, and horizon days</li>
+        </ul>
+    </section>
+
+    <section style="margin-bottom:32px;">
+        <h2 style="color:#1f2d3d;">The delay breakdown bar</h2>
+        <p>Each line shows a colored bar explaining where its delay comes from:</p>
+        <div style="display:flex;border-radius:4px;overflow:hidden;max-width:560px;margin:12px 0;">
+            <div style="flex:2;background:#17a2b8;color:#fff;padding:8px 4px;text-align:center;font-size:12px;">customer lead</div>
+            <div style="flex:3;background:#ffc107;color:#fff;padding:8px 4px;text-align:center;font-size:12px;">vendor</div>
+            <div style="flex:2;background:#8b5cf6;color:#fff;padding:8px 4px;text-align:center;font-size:12px;">mfg</div>
+            <div style="flex:1;background:#6c757d;color:#fff;padding:8px 4px;text-align:center;font-size:12px;">rules / prep</div>
+        </div>
+        <p>Segment widths are proportional to days. Hover any segment for the exact day count.</p>
+    </section>
+
+    <section style="margin-bottom:32px;">
+        <h2 style="color:#1f2d3d;">Requirements</h2>
+        <ul>
+            <li>Odoo 19.0</li>
+            <li>Depends on the standard <code>sale_management</code> and <code>sale_stock</code> apps</li>
+        </ul>
+    </section>
+
+    <section style="margin-bottom:32px;">
+        <h2 style="color:#1f2d3d;">Author</h2>
+        <p><strong>Dinsdag bv</strong> — Brecht Soenen<br/>
+           <a href="mailto:brecht@dinsdag.xyz">brecht@dinsdag.xyz</a> ·
+           <a href="http://www.dinsdag.xyz">www.dinsdag.xyz</a></p>
+        <p>Licensed under LGPL-3.</p>
+    </section>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_expected_delivery" model="ir.ui.view">
+        <field name="name">sale.order.form.expected.delivery</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='order_details']/field[@name='payment_term_id']" position="after">
+                <field name="commitment_date"
+                       string="Delivery Date"
+                       readonly="state == 'cancel' or locked"/>
+                <label for="expected_date_min_display" string="Expected (min)" invisible="not expected_date_min_display"/>
+                <div name="expected_dates_row" class="o_row" invisible="not expected_date_min_display">
+                    <field name="expected_date_min_display" nolabel="1" readonly="1"/>
+                    <button name="action_open_expected_dates_detail"
+                            type="object"
+                            icon="fa-info-circle"
+                            class="btn btn-link p-0 ms-1"
+                            title="Show expected dates per line"/>
+                </div>
+                <field name="expected_date_max_display"
+                       string="Expected (max)"
+                       readonly="1"
+                       invisible="not expected_date_max_display"/>
+            </xpath>
+
+            <xpath expr="//page[@name='other_information']//group[@name='sale_shipping']/label[@for='commitment_date']" position="replace"/>
+            <xpath expr="//page[@name='other_information']//group[@name='sale_shipping']//field[@name='commitment_date']/.." position="replace"/>
+
+            <xpath expr="//field[@name='order_line']//div[@name='lead']" position="after">
+                <label for="lead_time_supplier_id" string="Vendor (lead time)" invisible="product_type != 'consu'"/>
+                <div name="lead_time_supplier" invisible="product_type != 'consu'">
+                    <field name="allowed_supplier_ids" invisible="1"/>
+                    <field name="lead_time_supplier_id"
+                           options="{'no_create': True, 'no_open': True}"
+                           placeholder="Default vendor"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="after">
+                <field name="lead_time_supplier_id"
+                       string="Vendor"
+                       optional="hide"
+                       options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_expected_dates_detail" model="ir.ui.view">
+        <field name="name">sale.order.expected.dates.detail</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h2>Expected delivery for <field name="name" readonly="1" class="oe_inline"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="expected_date_min_display" string="Earliest" readonly="1"/>
+                            <field name="expected_date_max_display" string="Latest" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="expected_date_buffer_days" string="Buffer (days)" readonly="1"/>
+                            <field name="picking_policy" string="Shipping policy" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator string="Per-line breakdown"/>
+                    <p class="text-muted">
+                        Legend —
+                        <span style="background:#17a2b8;color:#fff;padding:1px 6px;border-radius:2px;">customer lead</span>
+                        <span style="background:#ffc107;color:#fff;padding:1px 6px;border-radius:2px;">vendor</span>
+                        <span style="background:#8b5cf6;color:#fff;padding:1px 6px;border-radius:2px;">mfg</span>
+                        <span style="background:#6c757d;color:#fff;padding:1px 6px;border-radius:2px;">rules / prep</span>
+                        · Change <em>Route</em> or <em>Vendor</em> inline to see dates refresh.
+                    </p>
+                    <field name="order_line" nolabel="1">
+                        <list editable="bottom" create="false" delete="false" no_open="1">
+                            <field name="product_id" readonly="1" string="Product"/>
+                            <field name="product_uom_qty" readonly="1" string="Qty" width="60"/>
+                            <field name="route_ids"
+                                   string="Route"
+                                   widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   optional="hide"
+                                   width="140"/>
+                            <field name="allowed_supplier_ids" column_invisible="True"/>
+                            <field name="lead_time_supplier_id"
+                                   string="Vendor"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   optional="hide"
+                                   width="160"/>
+                            <field name="customer_lead" string="Cust. lead (d)" readonly="1" width="90"/>
+                            <field name="delay_breakdown_html"
+                                   string="Delay composition"
+                                   widget="html"
+                                   readonly="1"
+                                   width="200"/>
+                            <field name="expected_date_min_short" string="Earliest" readonly="1" width="130"/>
+                            <field name="expected_date_max_short" string="Latest" readonly="1" width="130"/>
+                        </list>
+                    </field>
+                    <footer>
+                        <button string="Save &amp; close" class="btn-primary" special="save"/>
+                        <button string="Discard" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
